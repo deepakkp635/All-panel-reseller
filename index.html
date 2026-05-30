@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL SMM PANEL - Premium Services</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #0b0c10; color: #ffffff; padding: 15px; padding-bottom: 50px; }
+        
+        .navbar { display: flex; justify-content: center; align-items: center; background: #151a22; padding: 18px; border-radius: 12px; border-bottom: 3px solid #00f2fe; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,242,254,0.2); }
+        .logo { color: #00f2fe; font-weight: bold; font-size: 22px; text-transform: uppercase; letter-spacing: 1.5px; }
+
+        .section-title { text-align: center; color: #c5c6c7; margin-bottom: 20px; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .services-grid { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 20px; }
+        
+        .service-card { background: #151a22; border-radius: 15px; border: 1px solid #1f2833; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .service-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; border-bottom: 1px solid #1f2833; padding-bottom: 10px; }
+        .service-header img { width: 32px; height: 32px; object-fit: contain; }
+        .service-header h3 { color: #00f2fe; font-size: 18px; text-transform: uppercase; }
+
+        .price-select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #00f2fe; background: #0b0c10; color: #fff; font-size: 15px; outline: none; margin-bottom: 15px; }
+        .price-select:focus { border-color: #39ff14; }
+
+        .target-input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #1f2833; background: #0b0c10; color: #fff; font-size: 15px; outline: none; margin-bottom: 15px; }
+        .target-input:focus { border-color: #00f2fe; }
+
+        .buy-btn { width: 100%; padding: 13px; background: linear-gradient(45deg, #00f2fe, #4facfe); border: none; border-radius: 8px; color: #000; font-size: 15px; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        .buy-btn:hover { box-shadow: 0 0 15px #00f2fe; }
+
+        /* Payment Modal (Popup Box) */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-content { background: #151a22; border: 2px solid #39ff14; padding: 25px; border-radius: 15px; max-width: 400px; width: 100%; text-align: center; position: relative; }
+        .close-btn { position: absolute; top: 10px; right: 15px; color: #ff4a4a; font-size: 22px; cursor: pointer; font-weight: bold; }
+        
+        .qr-container { background: #fff; width: 210px; height: 210px; margin: 15px auto; padding: 10px; border-radius: 10px; }
+        .qr-container img { width: 100%; height: 100%; object-fit: contain; }
+        
+        .upi-id-box { background: #0b0c10; padding: 10px; border-radius: 6px; color: #39ff14; font-family: monospace; font-size: 14px; border: 1px dashed #39ff14; margin-bottom: 15px; }
+        
+        .status-msg { margin-top: 12px; font-weight: bold; font-size: 14px; min-height: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">ALL SMM PANEL</div>
+    </div>
+
+    <div class="section-title">Select Service & Place Order</div>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo_icon_Official.svg" alt="YouTube">
+                <h3>YouTube Subscribers</h3>
+            </div>
+            <input type="url" class="target-input" id="yt-link" placeholder="Enter YouTube Channel Link">
+            <select class="price-select" id="yt-price">
+                <option value="100">₹100 - 200 Subscribers</option>
+                <option value="200">₹200 - 400 Subscribers</option>
+                <option value="500">₹500 - 1000 Subscribers</option>
+                <option value="1000">₹1000 - 1800 Subscribers</option>
+            </select>
+            <button class="buy-btn" onclick="openPaymentGateway('yt-link', 'yt-price')">Buy Now</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+                <h3>Telegram Members</h3>
+            </div>
+            <input type="url" class="target-input" id="tg-link" placeholder="Enter Telegram Channel/Group Link">
+            <select class="price-select" id="tg-price">
+                <option value="100">₹100 - 200 Members</option>
+                <option value="200">₹200 - 400 Members</option>
+                <option value="500">₹500 - 1000 Members</option>
+                <option value="1000">₹1000 - 1800 Members</option>
+            </select>
+            <button class="buy-btn" onclick="openPaymentGateway('tg-link', 'tg-price')">Buy Now</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="Instagram">
+                <h3>Instagram Followers</h3>
+            </div>
+            <input type="url" class="target-input" id="ig-link" placeholder="Enter Instagram Profile Link">
+            <select class="price-select" id="ig-price">
+                <option value="100">₹100 - 200 Followers</option>
+                <option value="200">₹200 - 400 Followers</option>
+                <option value="500">₹500 - 1000 Followers</option>
+                <option value="1000">₹1000 - 1800 Followers</option>
+            </select>
+            <button class="buy-btn" onclick="openPaymentGateway('ig-link', 'ig-price')">Buy Now</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-header">
+                <img src="https://img.icons8.com/color/48/trophy.png" alt="Guild">
+                <h3>Free Fire Max Guild Glory</h3>
+            </div>
+            <input type="text" class="target-input" id="ff-link" placeholder="Enter Guild ID / Name">
+            <select class="price-select" id="ff-price">
+                <option value="200">₹200 - 1 Lakh+ Glory</option>
+                <option value="500">₹500 - 6 Lakh+ Glory</option>
+                <option value="1000">₹1000 - 10 Lakh+ Glory</option>
+                <option value="2000">₹2000 - 20 Lakh+ Glory</option>
+            </select>
+            <button class="buy-btn" onclick="openPaymentGateway('ff-link', 'ff-price')">Buy Now</button>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePaymentGateway()">&times;</span>
+            <h3 style="color: #39ff14; margin-bottom: 10px; font-size: 16px;">SECURE UPI GATEWAY</h3>
+            <p style="font-size: 14px; margin-bottom: 10px; color: #ecc94b;">Amount to Pay: ₹<span id="payable-amount">0</span></p>
+            
+            <div class="qr-container">
+                <img src="qr.jpg" alt="UPI QR Code" onerror="this.src='https://via.placeholder.com/200?text=Scan+QR+To+Pay'">
+            </div>
+            
+            <div class="upi-id-box">UPI ID: 8058026121@fam</div>
+            
+            <div style="margin-bottom: 12px; text-align: left;">
+                <input type="text" id="utr-input" placeholder="Enter 12-Digit UTR Number" maxlength="12" style="border-color: #39ff14;">
+            </div>
+            
+            <button class="buy-btn" style="background: linear-gradient(45deg, #39ff14, #00f2fe);" onclick="submitUtrVerification()">Verify Transfer</button>
+            <div id="status-display" class="status-msg"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentAmount = 0;
+
+        function openPaymentGateway(linkId, priceId) {
+            const targetLink = document.getElementById(linkId).value.trim();
+            const selectedPrice = document.getElementById(priceId).value;
+
+            if(!targetLink) {
+                alert("❌ Please provide the target link or ID before proceeding!");
+                return;
+            }
+
+            currentAmount = selectedPrice;
+            document.getElementById('payable-amount').innerText = selectedPrice;
+            document.getElementById('status-display').innerText = "";
+            document.getElementById('utr-input').value = "";
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePaymentGateway() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        async function submitUtrVerification() {
+            const utr = document.getElementById('utr-input').value.trim();
+            const statusDisplay = document.getElementById('status-display');
+
+            if(utr.length !== 12) {
+                statusDisplay.style.color = "#ff4a4a";
+                statusDisplay.innerText = "❌ Error: UTR must be exactly 12 digits!";
+                return;
+            }
+
+            statusDisplay.style.color = "#ecc94b";
+            statusDisplay.innerText = "⏳ Connecting to server logs...";
+
+            try {
+                const response = await fetch('/api/verify-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ utr, amount: currentAmount })
+                });
+                const data = await response.json();
+
+                if(data.success) {
+                    statusDisplay.style.color = "#39ff14";
+                } else {
+                    statusDisplay.style.color = "#ff4a4a";
+                }
+                statusDisplay.innerText = data.message;
+            } catch (error) {
+                statusDisplay.style.color = "#ff4a4a";
+                statusDisplay.innerText = "❌ Error connecting to database logic.";
+            }
+        }
+    </script>
+</body>
+</html>
